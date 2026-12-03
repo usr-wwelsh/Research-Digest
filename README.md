@@ -23,7 +23,7 @@ Offline-first arXiv digest. Fetching, scoring, and summarization run in your bro
 Container (tiny Go file server on `scratch`, non-root), published on version tags:
 
 ```bash
-docker run -d -p 8080:8080 ghcr.io/usr-wwelsh/research-digest:latest
+docker run -d -p 8080:8080 ghcr.io/usr-wwelsh/research-digest:stable
 ```
 
 Runs fine with `--read-only --cap-drop ALL` too. Optionally bind-mount a `seed-corpus.json` at `/srv/seed-corpus.json`.

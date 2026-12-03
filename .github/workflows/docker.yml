@@ -94,7 +94,7 @@ jobs:
         with:
           images: ${{ env.REGISTRY_IMAGE }}
           tags: |
-            type=raw,value=latest
+            type=raw,value=stable
             type=semver,pattern={{version}}
 
       - name: Push
