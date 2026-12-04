@@ -2,8 +2,8 @@
 
 [![Read about the commits](https://img.shields.io/badge/commits-code%20blog-1a1a1a?style=flat-square)](https://wwel.sh/digest.html?repo=research-digest)
 
-[![research-digest status](https://vitals.wwel.sh/badge/proxmox/research-digest/status.svg)](https://github.com/usr-wwelsh/vitalSVG) [![research-digest cpu](https://vitals.wwel.sh/badge/proxmox/research-digest/cpu.svg)](https://github.com/usr-wwelsh/vitalSVG) [![research-digest ram](https://vitals.wwel.sh/badge/proxmox/research-digest/ram.svg)](https://github.com/usr-wwelsh/vitalSVG) [![research-digest uptime](https://vitals.wwel.sh/badge/proxmox/research-digest/uptime.svg)](https://github.com/usr-wwelsh/vitalSVG)
-[![research-digest cpu trend](https://vitals.wwel.sh/badge/proxmox/research-digest/sparkline.svg?metric=cpu)](https://github.com/usr-wwelsh/vitalSVG) [![research-digest ram trend](https://vitals.wwel.sh/badge/proxmox/research-digest/sparkline.svg?metric=ram)](https://github.com/usr-wwelsh/vitalSVG)
+[![research-digest status](https://vitals.wwel.sh/badge/docker/research-digest/status.svg)](https://github.com/usr-wwelsh/vitalSVG) [![research-digest cpu](https://vitals.wwel.sh/badge/docker/research-digest/cpu.svg)](https://github.com/usr-wwelsh/vitalSVG) [![research-digest ram](https://vitals.wwel.sh/badge/docker/research-digest/ram.svg)](https://github.com/usr-wwelsh/vitalSVG) [![research-digest uptime](https://vitals.wwel.sh/badge/docker/research-digest/uptime.svg)](https://github.com/usr-wwelsh/vitalSVG)
+[![research-digest cpu trend](https://vitals.wwel.sh/badge/docker/research-digest/sparkline.svg?metric=cpu)](https://github.com/usr-wwelsh/vitalSVG) [![research-digest ram trend](https://vitals.wwel.sh/badge/docker/research-digest/sparkline.svg?metric=ram)](https://github.com/usr-wwelsh/vitalSVG)
 
 # Research Digest
 
