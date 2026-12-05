@@ -45,7 +45,7 @@ function getEmbedder() {
   return embedderPromise;
 }
 
-// Mean-pooled, not normalized — matches local_ai.py's _mean_pool. Batched:
+// Mean-pooled, not normalized. Batched:
 // one tokenize+forward pass for the whole array, not one per text — this is
 // the dominant cost, since each call pays fixed tokenization/WASM overhead
 // on top of the matmuls.

@@ -1,4 +1,4 @@
-// Client-side port of relate.py: cosine similarity over embeddings, top-6
+// Cosine similarity over embeddings, top-6
 // nearest neighbours per paper. Corpus sizes here are hundreds of rows, not
 // millions — plain JS loops are fine, no need for a numpy-equivalent.
 const TOP_N = 6;

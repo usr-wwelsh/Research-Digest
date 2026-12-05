@@ -1,6 +1,4 @@
-// Seeded into IndexedDB on first run. Ported from config.json's 5 interests
-// — the server no longer owns interest config (each PWA install owns its
-// own), but a fresh install shouldn't start with zero interests either.
+// Seeded into IndexedDB on first run; each install owns its interests after that.
 function slugify(name) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-+|-+$)/g, "");
 }

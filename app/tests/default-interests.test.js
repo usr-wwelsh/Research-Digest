@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DEFAULT_INTERESTS } from "../default-interests.js";
 
-test("ships exactly the 5 interests from the original config.json", () => {
+test("ships exactly the 5 interests by default", () => {
   assert.equal(DEFAULT_INTERESTS.length, 5);
 });
 

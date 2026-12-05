@@ -1,5 +1,5 @@
 // Centroid-based extractive summarization: no generation, so any tiny
-// embedding model works (mirrors local_ai.py's approach) — the summarizer
+// embedding model works — the summarizer
 // is the same DistilBERT already loaded for "related papers", not a
 // separate abstractive model.
 export function splitSentences(text) {

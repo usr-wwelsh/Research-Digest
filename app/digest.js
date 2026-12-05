@@ -4,7 +4,7 @@
 // same "load more" affordance runs a full fetch cycle to pull a fresh batch
 // before revealing further.
 import { getAll } from "./db.js";
-import { navHtml, paperCardHtml, wireSaveButtons, ensureSeedImported, getSavedIdSet, setStatus, fetchSummaryMessage, paperSortKey } from "./ui-common.js";
+import { navHtml, paperCardHtml, wireSaveButtons, getSavedIdSet, setStatus, fetchSummaryMessage, paperSortKey } from "./ui-common.js";
 import { fetchNewPapers, summarizePapers, getInterests, onRemoteSummaryStatus, cancelSummarize } from "./refresh.js";
 
 document.getElementById("nav").innerHTML = navHtml("digest.html");
@@ -150,7 +150,6 @@ async function init() {
     refreshView();
   });
 
-  await ensureSeedImported();
   interests = await getInterests();
   [allPapers, savedIds] = await Promise.all([getAll("papers"), getSavedIdSet()]);
   await refreshView();

@@ -30,10 +30,9 @@ func hidden(p string) bool {
 }
 
 var exactPaths = map[string]string{
-	"/index.html":       "no-cache, must-revalidate",
-	"/manifest.json":    "no-cache, must-revalidate",
-	"/seed-corpus.json": "no-cache, must-revalidate",
-	"/sw.js":            "no-cache",
+	"/index.html":    "no-cache, must-revalidate",
+	"/manifest.json": "no-cache, must-revalidate",
+	"/sw.js":         "no-cache",
 }
 
 var prefixes = []struct{ prefix, cache string }{

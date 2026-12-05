@@ -1,4 +1,4 @@
-// Ported verbatim from local_ai.py's _difficulty/_layman/_tags — same
+// Keyword-table difficulty, layman and tag heuristics — same
 // keyword tables, same thresholds, same behavior, just JS instead of
 // Python. These are deterministic keyword heuristics, not model output;
 // no reason to redesign them for the client-side rewrite.

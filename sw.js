@@ -99,7 +99,6 @@ self.addEventListener("fetch", (event) => {
     url.pathname === "/" ||
     url.pathname === "/index.html" ||
     url.pathname === "/manifest.json" ||
-    url.pathname === "/seed-corpus.json" ||
     url.pathname.startsWith("/app/") ||
     url.pathname.startsWith("/icons/");
 

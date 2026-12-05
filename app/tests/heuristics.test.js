@@ -2,8 +2,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { difficulty, layman, tags } from "../heuristics.js";
 
-// Ported verbatim from local_ai.py's _difficulty/_layman/_tags — same
-// keyword tables, same thresholds, same behavior, just JS instead of Python.
 
 test("difficulty: theory-heavy when complexity words dominate", () => {
   const abstract = "We give a rigorous proof of a theorem establishing convergence " +

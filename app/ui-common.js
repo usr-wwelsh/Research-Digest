@@ -2,7 +2,7 @@
 // functions (escapeHtml, paperCardHtml, navHtml) are unit-testable without
 // a DOM; the DOM-wiring and IndexedDB-touching functions below them are not
 // (verified manually in-browser), consistent with the rest of this app.
-import { getAll, putMany, get, put, del, getSetting, setSetting } from "./db.js";
+import { getAll, get, put, del } from "./db.js";
 
 export function escapeHtml(s) {
   return (s || "").replace(/[&<>"']/g, (c) => ({
@@ -132,29 +132,6 @@ export function navHtml(active) {
 }
 
 // --- DOM/IndexedDB glue (not unit-tested; verified manually in-browser) ---
-
-export async function ensureSeedImported() {
-  const already = await getSetting("last_seed_import_at", null);
-  if (already) return false;
-  const existing = await getAll("papers");
-  if (existing.length > 0) {
-    await setSetting("last_seed_import_at", new Date().toISOString());
-    return false;
-  }
-  try {
-    const res = await fetch("/seed-corpus.json");
-    if (!res.ok) return false;
-    const papers = await res.json();
-    if (Array.isArray(papers) && papers.length) {
-      await putMany("papers", papers);
-    }
-    await setSetting("last_seed_import_at", new Date().toISOString());
-    return true;
-  } catch (err) {
-    console.warn("ui-common: seed import failed", err);
-    return false;
-  }
-}
 
 export async function getSavedIdSet() {
   const rows = await getAll("saved");

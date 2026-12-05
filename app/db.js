@@ -64,8 +64,7 @@ export async function del(storeName, key) {
   return wrapRequest((await store(storeName, "readwrite")).delete(key));
 }
 
-// Bulk write in a single transaction — used for seed-corpus import and
-// batch upserts from a fetch run.
+// Bulk write in a single transaction — used for batch upserts from a fetch run.
 export async function putMany(storeName, values) {
   const db = await getDb();
   return new Promise((resolve, reject) => {

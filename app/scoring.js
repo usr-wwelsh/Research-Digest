@@ -1,6 +1,5 @@
-// Direct JS port of fetch.py's score() — title hits count 3x, abstract hits
-// count 1x. Kept identical across every source adapter and the
-// client-side feedback loop.
+// Title hits count 3x, abstract hits count 1x. Shared by every source
+// adapter and the client-side feedback loop.
 export function score(paper, keywords) {
   const title = (paper.title || "").toLowerCase();
   const abstract = (paper.abstract || "").toLowerCase();

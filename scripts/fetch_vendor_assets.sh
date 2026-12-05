@@ -1,8 +1,7 @@
 #!/bin/bash
 # Fetches the onnxruntime-web WASM runtime that models.worker.js needs to
-# run transformers.js locally in the browser. Not committed to git (same
-# treatment as the HF model weights in .hf_cache/ — a one-time download,
-# cached on disk after that) so the repo stays free of large binaries.
+# run transformers.js locally in the browser. Not committed to git (a one-time
+# download, cached on disk after that) so the repo stays free of large binaries.
 #
 # This pulls from jsdelivr once, at setup/dev time, into vendor/ort/, which
 # the server then serves same-origin — the *running app* never calls out to

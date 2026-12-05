@@ -23,7 +23,6 @@ func newSite(t testing.TB) http.Handler {
 		"icons/icon.svg":                "<svg/>",
 		"manifest.json":                 "{}",
 		"sw.js":                         "//",
-		"seed-corpus.json":              "[]",
 		"config.json":                   "{}",
 		".env":                          "SECRET=1",
 		"db.py":                         "x",
@@ -59,7 +58,7 @@ func TestServesAllowlistedPaths(t *testing.T) {
 	for _, path := range []string{
 		"/", "/index.html", "/app/digest.html", "/app/digest.js", "/app/sub/deep.js",
 		"/vendor/ort/a.wasm", "/vendor/ort/a.mjs", "/icons/icon.svg",
-		"/manifest.json", "/sw.js", "/seed-corpus.json",
+		"/manifest.json", "/sw.js",
 	} {
 		if got := get(h, "GET", path).Code; got != 200 {
 			t.Errorf("%s: got %d, want 200", path, got)
@@ -135,7 +134,6 @@ func TestCachePolicy(t *testing.T) {
 		"/app/digest.html":   "no-cache, must-revalidate",
 		"/sw.js":             "no-cache",
 		"/manifest.json":     "no-cache, must-revalidate",
-		"/seed-corpus.json":  "no-cache, must-revalidate",
 		"/vendor/ort/a.wasm": "public, max-age=2592000, immutable",
 		"/icons/icon.svg":    "public, max-age=2592000",
 	}
