@@ -50,11 +50,3 @@ export async function summarizePapers(papers, interests, onStatus = () => {}) {
   onStatus(null);
   return result;
 }
-
-// Fetch everything, then summarize everything — for callers that want the
-// old all-in-one behavior (a background sync, not a foreground page view).
-export async function runFullRefresh(onStatus = () => {}) {
-  await fetchNewPapers(onStatus);
-  const [papers, interests] = await Promise.all([getAll("papers"), getInterests()]);
-  return summarizePapers(papers, interests, onStatus);
-}

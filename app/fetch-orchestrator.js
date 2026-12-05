@@ -5,7 +5,7 @@
 // IndexedDB. Boost keywords from feedback.js are folded into scoring
 // before any of this runs, for this run only — the interest's own
 // configured keywords are never mutated.
-import { getAll, putMany, getSetting, setSetting } from "./db.js";
+import { getAll, putMany, setSetting } from "./db.js";
 import { score } from "./scoring.js";
 import { findDuplicate } from "./dedup.js";
 import { computeBoostKeywords } from "./feedback.js";
@@ -15,7 +15,6 @@ const SOURCE_MODULES = {
   arxiv: arxivSource,
 };
 
-const DEFAULT_STALE_MS = 24 * 60 * 60 * 1000;
 
 function mergeIntoExisting(existing, candidate, fetchedAt) {
   const merged = { ...existing };
@@ -117,10 +116,4 @@ export async function runFetchCycle(interests, onProgress = () => {}) {
   }
   await setSetting("last_fetch_at", new Date().toISOString());
   return { added, failures };
-}
-
-export async function isStale(maxAgeMs = DEFAULT_STALE_MS) {
-  const last = await getSetting("last_fetch_at", null);
-  if (!last) return true;
-  return Date.now() - new Date(last).getTime() > maxAgeMs;
 }
