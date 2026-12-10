@@ -2,6 +2,7 @@
 !index.html
 !manifest.json
 !sw.js
+!favicon.ico
 !icons
 !app
 !scripts/fetch_vendor_assets.sh

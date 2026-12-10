@@ -21,6 +21,7 @@ func newSite(t testing.TB) http.Handler {
 		"vendor/ort/a.wasm":             "\x00asm",
 		"vendor/ort/a.mjs":              "export {}",
 		"icons/icon.svg":                "<svg/>",
+		"favicon.ico":                   "\x00\x00\x01\x00",
 		"manifest.json":                 "{}",
 		"sw.js":                         "//",
 		"config.json":                   "{}",
@@ -58,7 +59,7 @@ func TestServesAllowlistedPaths(t *testing.T) {
 	for _, path := range []string{
 		"/", "/index.html", "/app/digest.html", "/app/digest.js", "/app/sub/deep.js",
 		"/vendor/ort/a.wasm", "/vendor/ort/a.mjs", "/icons/icon.svg",
-		"/manifest.json", "/sw.js",
+		"/manifest.json", "/sw.js", "/favicon.ico",
 	} {
 		if got := get(h, "GET", path).Code; got != 200 {
 			t.Errorf("%s: got %d, want 200", path, got)
@@ -136,6 +137,7 @@ func TestCachePolicy(t *testing.T) {
 		"/manifest.json":     "no-cache, must-revalidate",
 		"/vendor/ort/a.wasm": "public, max-age=2592000, immutable",
 		"/icons/icon.svg":    "public, max-age=2592000",
+		"/favicon.ico":       "public, max-age=2592000",
 	}
 	for path, want := range cases {
 		if got := get(h, "GET", path).Header().Get("Cache-Control"); got != want {
@@ -152,6 +154,7 @@ func TestContentTypes(t *testing.T) {
 		"/app/digest.js":     "text/javascript; charset=utf-8",
 		"/manifest.json":     "application/json",
 		"/icons/icon.svg":    "image/svg+xml",
+		"/favicon.ico":       "image/vnd.microsoft.icon",
 		"/":                  "text/html; charset=utf-8",
 	}
 	for path, want := range cases {

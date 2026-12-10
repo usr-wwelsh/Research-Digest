@@ -16,7 +16,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server .
 
 FROM scratch
 COPY --from=server /out/server /server
-COPY --chown=65532:65532 index.html manifest.json sw.js /srv/
+COPY --chown=65532:65532 index.html manifest.json sw.js favicon.ico /srv/
 COPY --chown=65532:65532 icons /srv/icons
 COPY --chown=65532:65532 app /srv/app
 COPY --from=bundle --chown=65532:65532 /src/app/vendor/transformers.min.js /srv/app/vendor/transformers.min.js

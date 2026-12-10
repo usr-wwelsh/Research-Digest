@@ -33,6 +33,7 @@ var exactPaths = map[string]string{
 	"/index.html":    "no-cache, must-revalidate",
 	"/manifest.json": "no-cache, must-revalidate",
 	"/sw.js":         "no-cache",
+	"/favicon.ico":   "public, max-age=2592000",
 }
 
 var prefixes = []struct{ prefix, cache string }{
